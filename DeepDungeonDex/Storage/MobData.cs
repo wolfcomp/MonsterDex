@@ -47,6 +47,7 @@ public record Mob
             if(value is null)
                 return;
             _description = value;
+            ProcessedDescription = Array.Empty<string>();
             JoinedProcessedDescription = string.Join("\n", _description.Select(t => string.Join(" ", t)));
         }
     }
@@ -91,6 +92,7 @@ public record Mob
                 strList.Add(s[..^1]);
         }
         ProcessedDescription = strList.Where(t => !string.IsNullOrWhiteSpace(t)).ToArray();
+        LastProcessedWidth = width;
     }
 
     public override string ToString() => $"""
