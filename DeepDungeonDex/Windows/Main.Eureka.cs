@@ -37,7 +37,7 @@ public partial class Main
                     id = weatherId;
                 }
             }
-            DrawIcon((uint)_weatherManager.GetWeatherIconId(id), _config.FontSizeScaled, _config.VulnerableColor);
+            DrawIcon((uint)_weatherManager.GetWeatherIconId(id), Font.Font.BuiltFontScale, _config.VulnerableColor);
             ImGui.SameLine();
             ImGui.TextUnformatted(_weatherManager.GetWeatherName(id));
             ImGui.SameLine();

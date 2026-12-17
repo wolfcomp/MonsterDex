@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using Dalamud.Interface.ManagedFontAtlas;
 
 namespace DeepDungeonDex.Font;
@@ -9,6 +9,9 @@ public class Font : IDisposable
     private readonly IFontAtlas _atlas;
     internal static IFontHandle RegularFont = null!;
     internal float FontSize = 16;
+    private float _buildFontSize = 16;
+
+    internal static float BuiltFontScale { get; private set; } = 1;
 
     public Font(IPluginLog log, IFontAtlas atlas)
     {
@@ -18,9 +21,10 @@ public class Font : IDisposable
         {
             step.OnPreBuild(act =>
             {
+                _buildFontSize = FontSize;
                 var conf = new SafeFontConfig
                 {
-                    SizePx = FontSize
+                    SizePx = _buildFontSize
                 };
                 conf.MergeFont = act.AddFontFromStream(GetResourceStream("DeepDungeonDex.Font.NotoSans-Regular.ttf"), conf, false, "DeepDungeonDex-NotoSans-Regular");
                 conf.MergeFont = act.AddFontFromStream(GetResourceStream("DeepDungeonDex.Font.NotoSansJP-Regular.otf"), conf, false, "DeepDungeonDex-NotoSansJP-Regular");
@@ -31,6 +35,7 @@ public class Font : IDisposable
                 conf.MergeFont = act.SetFontScaleMode(conf.MergeFont, FontScaleMode.UndoGlobalScale);
             });
         });
+        RegularFont.ImFontChanged += (_, _) => BuiltFontScale = _buildFontSize / 16f;
     }
 
     public void RegisterNewBuild(float size)
